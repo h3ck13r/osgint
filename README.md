@@ -1,53 +1,72 @@
 # OSGINT
-<p align="center">
-  Retrieve informations about a github username/email
-  <br>
-      <img alt="img last release" src="https://img.shields.io/github/v/release/hippiiee/osgint.svg?color=blue">
-  <a href="https://twitter.com/intent/follow?screen_name=hiippiiie" title="Follow"><img src="https://img.shields.io/twitter/follow/hiippiiie?label=hiippiiie&style=social"></a>
-  <br>
-</p>
 
-## Features
-  - [x] Find github username from an email
-  - [x] Find email from github username (not working all the time)
-  - [x] Find informations about a profile (account creation date, public gists, id, public pgp, public ssh ...)
+## Description
+
+Based on [project](https://github.com/hippiiee/osgint) by hippiiee, significantly modified and maintained by h3ck13r. The original project is no longer actively maintained.
+
+---
+Many Github REST API endpoints require authentication or return additional information if you are authenticated. Additionally, you can make more requests per hour when you are authenticated.
+
+learn more here: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
+
+! If you do not provide a token for github API, you will be rate limitted **extremely quickly**. !
+
+"The primary rate limit for unauthenticated requests is 60 requests per hour."
+"You can use a personal access token to make API requests. Additionally, you can authorize a GitHub App or OAuth app, which can then make API requests on your behalf.
+
+All of these requests count towards your personal rate limit of 5,000 requests per hour. "
+---
+
+## Original Features
+  - [ ] Find email from github username
+  - [ ] Find information about a profile
+  - [ ] Find github username from an email
+
+## New Features
+  - [x] Introduce clean and maintainable code
+  - [x] Use modularity for features
+  - [x] Utilize concurrency
+
 ## Requirements
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip3 install -r requirements.txt
+
+export GITHUB_TOKEN="<YOUR_TOKEN_HERE>"
 ```
 ## Usage
 
 ```
-$ python3 osgint.py -h                                  
+$ python3 osgint.py -h
 
- .d88888b.                    d8b          888    
-d88P" "Y88b                   Y8P          888    
-888     888                                888    
-888     888 .d8888b   .d88b.  888 88888b.  888888 
-888     888 88K      d88P"88b 888 888 "88b 888    
-888     888 "Y8888b. 888  888 888 888  888 888    
-Y88b. .d88P      X88 Y88b 888 888 888  888 Y88b.  
- "Y88888P"   88888P'  "Y88888 888 888  888  "Y888 
-                          888  v1.0.0
-                     Y8b d88P                     
-                      "Y88P"                      
-By Hippie | https://twitter.com/hiippiiie
 
-usage: osgint.py [-h] [-u USERNAME] [-e EMAIL] [--json]
+ .d88888b.                    d8b          888
+d88P" "Y88b                   Y8P          888
+888     888                                888
+888     888 .d8888b   .d88b.  888 88888b.  888888
+888     888 88K      d88P"88b 888 888 "88b 888
+888     888 "Y8888b. 888  888 888 888  888 888
+Y88b. .d88P      X88 Y88b 888 888 888  888 Y88b.
+ "Y88888P"   88888P'  "Y88888 888 888  888  "Y888
+                          888  v2.0.0
+                     Y8b d88P
+                      "Y88P"
+By h3ck13r | https://github.com/h3ck13r/
+
+usage: osgint.py [-h] [-u USERNAME] [-e EMAIL] [-i INPUT] [--json]
 
 options:
   -h, --help            show this help message and exit
   -u USERNAME, --username USERNAME
                         Github username of the account to search for (default: None)
-  -e EMAIL, --email EMAIL
-                        Email of the account to search for github username (default: None)
   --json                Return a json output (default: False)
 ```
 ## Example output
 ### username
 ```bash
-$ ./osgint.py -u hippiiee
+$ python3 osgint.py -u hippiiee
 [+] login : hippiiee
 [+] id : 41185722
 [+] avatar_url : https://avatars.githubusercontent.com/u/41185722?v=4
@@ -67,7 +86,7 @@ $ ./osgint.py -u hippiiee
 ```
 
 ```json
-$ ./osgint.py -u hippiiee --json
+$ python3 osgint.py -u hippiiee --json
 {
     "GPG_key_id": "27cbb171ff857c58",
     "GPG_keys": "https://github.com/hippiiee.gpg",
@@ -90,27 +109,5 @@ $ ./osgint.py -u hippiiee --json
 }
 ```
 
-### Email
-``` bash
-$ ./osgint.py -e chrisadr@gentoo.org
-[+] username : ChrisADR
-```
-```json
-$ ./osgint.py -e chrisadr@gentoo.org --json
-{
-    "username": "ChrisADR"
-}
-```
-
-## How does it works ?
-
-To get a user email, osingt is checking :
- - all the public commits of the user, if the email is not hidden in one of the commit it will be added to the list
- - if the user have a GPG key, if he has one, it's getting the email from the content of the GPG after a base64 decode
- - github user API
-
-To get a user email, osgint is checking :
- - github user API
- - 🚧 spoofing a commit with the email, then checking the name in the commit history (working every time) 🚧 (Work In Progress)
-
+*Project inspired from original [OSGINT](https://github.com/hippiiee/osgint/)*
 *Project inspired from [Zen](https://github.com/s0md3v/Zen)*
