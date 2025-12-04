@@ -18,14 +18,14 @@ All of these requests count towards your personal rate limit of 5,000 requests p
 ---
 
 ## Original Features
-  - [ ] Find email from github username
-  - [ ] Find information about a profile
-  - [ ] Find github username from an email
+  - [ ] Find email from github username.
+  - [ ] Find information about a profile.
+  - [ ] Find github username from an email.
 
 ## New Features
-  - [x] Introduce clean and maintainable code
-  - [x] Use modularity for features
-  - [x] Utilize concurrency
+  - [x] Introduce clean and maintainable code.
+  - [x] Use dependency injection and separation of concerns.
+  - [x] Utilize concurrency and python's async.
 
 ## Requirements
 
